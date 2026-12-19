@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
@@ -30,6 +32,9 @@ import ServiceUnavailable from "../_components/ServiceUnavailable";
 // Home reads no cookies and no searchParams, so it is a static page that Next.js rebuilds at most once a minute
 // per language (the route table shows "1m"). Counters and the list stay fresh enough.
 export const revalidate = 60;
+
+// The night-time hero photo is optional: it is only requested when the file really exists in public/images/hero/.
+const HERO_PHOTO_EXISTS = existsSync(path.join(process.cwd(), "public", "images", "hero", "karachi-night.webp"));
 
 // Both languages (/en and /ur) show the same numbers. The data below is cached once and shared, so a rebuild of
 // /en and a rebuild of /ur cost ONE round of database queries instead of two. Each piece is cached on its own,
@@ -220,18 +225,20 @@ export default async function HomePage({ params }: HomePageProps) {
       <section className="hero-fit relative flex items-center overflow-hidden border-b border-[var(--hairline)]">
         {/* Night-time Karachi picture (IMG-HERO-BG). Optional: while the file is missing the hero is simply the dark page with its grid.
             The fade keeps the left side calm for the headline. Not shown on the Light theme (a dark picture would fight the text). */}
-        <div className="hide-in-light pointer-events-none absolute inset-0" aria-hidden="true">
-          <SafeImage
-            src="/images/hero/karachi-night.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-70 rtl:-scale-x-100"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/10 rtl:bg-gradient-to-l" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
-        </div>
+        {HERO_PHOTO_EXISTS ? (
+          <div className="hide-in-light pointer-events-none absolute inset-0" aria-hidden="true">
+            <SafeImage
+              src="/images/hero/karachi-night.webp"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-70 rtl:-scale-x-100"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/10 rtl:bg-gradient-to-l" />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
+          </div>
+        ) : null}
         <div className="bg-grid absolute inset-0" aria-hidden="true" />
 
         <div className="hero-inner relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16 lg:px-8">

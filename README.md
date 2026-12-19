@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="docs/assets/banner.svg" alt="Masla-e-Karachi: Report the problem. Hold them accountable." width="100%">
 
@@ -12,7 +12,7 @@
 ![PWA](https://img.shields.io/badge/PWA-C3FF01?style=for-the-badge&logo=pwa&logoColor=0C1010)
 ![License](https://img.shields.io/badge/License-MIT-C3FF01?style=for-the-badge&labelColor=0C1010)
 
-**[â–¶ Promo video](#-watch-it-in-72-seconds) Â· [ðŸ“‘ Presentation (PDF)](docs/Masla-e-Karachi_Presentation.pdf) Â· [âš¡ Try it in 60 s](#-try-it-in-60-seconds-no-database) Â· [ðŸ§­ How it works](#-how-it-works) Â· [ðŸ›  Setup](#-quick-start-with-your-own-database) Â· [ðŸ“š Docs](#-documentation)**
+**[▶ Promo video](#-watch-it-in-72-seconds) · [📑 Presentation (PDF)](docs/Masla-e-Karachi_Presentation.pdf) · [⚡ Try it in 60 s](#-try-it-in-60-seconds-no-database) · [🧭 How it works](#-how-it-works) · [🛠 Setup](#-quick-start-with-your-own-database) · [📚 Docs](#-documentation)**
 
 </div>
 
@@ -21,13 +21,13 @@
 > **Showcase project.** Published so you can read the code and learn from it. All sample data is **fake**.
 > It is not a live service and no real complaints are in this repository.
 
-## ðŸŽ¬ Watch it in 72 seconds
+## 🎬 Watch it in 72 seconds
 
 <table>
 <tr>
 <td width="300" align="center">
 <a href="docs/media/Masla-e-Karachi_Promo_9x16.mp4"><img src="docs/media/promo-storyboard.gif" width="280" alt="Promo video storyboard (click to play the full video)"></a>
-<br><sub>â–¶ <a href="docs/media/Masla-e-Karachi_Promo_9x16.mp4"><b>Play the full video</b></a> (1080Ã—1920, Urdu voice-over captions)</sub>
+<br><sub>▶ <a href="docs/media/Masla-e-Karachi_Promo_9x16.mp4"><b>Play the full video</b></a> (1080×1920, Urdu voice-over captions)</sub>
 </td>
 <td valign="top">
 
@@ -40,13 +40,13 @@
 5. "Fixed" is decided by the **neighbours**, with before / after photos.
 6. Authorities are **ranked on results, not on likes**.
 
-ðŸ“‘ Prefer slides? Open the **[19-page project presentation (PDF)](docs/Masla-e-Karachi_Presentation.pdf)**: problem, solution, privacy, moderation, rankings, roadmap.
+📑 Prefer slides? Open the **[19-page project presentation (PDF)](docs/Masla-e-Karachi_Presentation.pdf)**: problem, solution, privacy, moderation, rankings, roadmap.
 
 </td>
 </tr>
 </table>
 
-## âš¡ Try it in 60 seconds, no database
+## ⚡ Try it in 60 seconds, no database
 
 ```bash
 git clone https://github.com/BuildsByAliyan/masla-e-karachi.git
@@ -59,7 +59,7 @@ Without Supabase keys the site starts in **demo mode**: a read-only copy with **
 road, garbage heap and more), live map, rankings, helpers and success stories. A thin bar on top says the data is fake.
 Reporting and the admin panel need a real Supabase project (see [Quick start](#-quick-start-with-your-own-database)).
 
-## ðŸ§­ How it works
+## 🧭 How it works
 
 <img src="docs/assets/flow.svg" width="100%" alt="Report, moderate, authority, community verification, resolved">
 
@@ -81,7 +81,7 @@ stateDiagram-v2
     resolved_department --> [*]
 ```
 
-## âœ¨ Features
+## ✨ Features
 
 <img src="docs/assets/features.svg" width="100%" alt="Feature overview">
 
@@ -90,29 +90,29 @@ stateDiagram-v2
 <details>
 <summary><b>More detail on each feature</b></summary>
 
-- **Anonymous reports in 4 steps:** category â†’ map pin â†’ photo â†’ short text. No account, no phone, no e-mail. The photo is re-encoded on the server (EXIF/GPS removed) and the tracking code is stored only as a hash.
+- **Anonymous reports in 4 steps:** category → map pin → photo → short text. No account, no phone, no e-mail. The photo is re-encoded on the server (EXIF/GPS removed) and the tracking code is stored only as a hash.
 - **Sensitive reports are sealed:** extortion, drugs, illegal liquor. No public photo, description or exact pin; moderators open the media through a 60-second signed link and every view is logged.
 - **Public feed, map and area pages:** filters, sort by newest / most affected / overdue, "I am affected too", share buttons, area scoreboard.
 - **Authority dashboard:** every authority gets its own token (only a hash is stored); an officer sees only their own complaints, replies, changes status and uploads proof.
-- **Helpers:** verified individuals or NGOs claim a complaint, fix it and earn credit once the community confirms. Ranking = `solved âˆ’ 5 Ã— rejected`.
+- **Helpers:** verified individuals or NGOs claim a complaint, fix it and earn credit once the community confirms. Ranking = `solved − 5 × rejected`.
 - **Photo checks for moderators:** reused-photo fingerprint, far-away GPS, AI-made image mark (hints only, a human always decides).
 - **Urdu (RTL) + English** with the same 1,000+ text keys, three themes (dark, night, light), installable **PWA** with an offline page.
 
 </details>
 
-## ðŸ† Ranked on results, not on likes
+## 🏆 Ranked on results, not on likes
 
 ```text
-score = resolved%  âˆ’  2 Ã— average days  âˆ’  3 Ã— overdue  âˆ’  5 Ã— reopened
+score = resolved%  −  2 × average days  −  3 × overdue  −  5 × reopened
 
-example: 75% resolved Â· 2 days average Â· 1 overdue Â· 0 reopened
-         75 âˆ’ 2Ã—2 âˆ’ 3Ã—1 âˆ’ 5Ã—0 = 68.0
+example: 75% resolved · 2 days average · 1 overdue · 0 reopened
+         75 − 2×2 − 3×1 − 5×0 = 68.0
 ```
 
 Only fixes done by the department count for the department, merged duplicates are ignored, and the ranking can be filtered by week, month, year or all time.
 The formula lives in one file: [`src/lib/ranking.ts`](src/lib/ranking.ts).
 
-## ðŸ–¼ Screenshots
+## 🖼 Screenshots
 
 <table>
 <tr>
@@ -144,7 +144,7 @@ The formula lives in one file: [`src/lib/ranking.ts`](src/lib/ranking.ts).
 <p align="center"><img src="docs/screenshots/feed-mobile-ur.png" width="260" alt="Phone, Urdu right-to-left"> &nbsp; <img src="docs/screenshots/feed-mobile.png" width="260" alt="Phone, English"></p>
 <p align="center"><sub>Mobile first: Urdu (right-to-left) and English</sub></p>
 
-## ðŸ— Architecture
+## 🏗 Architecture
 
 ```mermaid
 flowchart LR
@@ -158,10 +158,10 @@ flowchart LR
     B -->|e-mail alerts| H[Resend]
 ```
 
-**Stack:** Next.js 16 (App Router, Turbopack) Â· React 19 Â· TypeScript Â· Tailwind CSS 4 Â· Supabase (Postgres, Storage, Row-Level Security) Â·
-sharp Â· Leaflet + OpenStreetMap (no paid map API) Â· Cloudflare Turnstile Â· Vitest + Playwright Â· GitHub Actions.
+**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS 4 · Supabase (Postgres, Storage, Row-Level Security) ·
+sharp · Leaflet + OpenStreetMap (no paid map API) · Cloudflare Turnstile · Vitest + Playwright · GitHub Actions.
 
-## ðŸ”’ Privacy and security by design
+## 🔒 Privacy and security by design
 
 | | |
 |---|---|
@@ -173,7 +173,7 @@ sharp Â· Leaflet + OpenStreetMap (no paid map API) Â· Cloudflare Turnstile �
 
 Found a vulnerability? Please read [SECURITY.md](SECURITY.md) first.
 
-## ðŸ›  Quick start with your own database
+## 🛠 Quick start with your own database
 
 1. **Supabase:** create a free project. In the SQL Editor run [`supabase/SETUP_ALL_IN_ONE.sql`](supabase/SETUP_ALL_IN_ONE.sql)
    (schema, security policies, authorities), then optionally [`supabase/seed-demo.sql`](supabase/seed-demo.sql) for the same 48 fake complaints.
@@ -194,20 +194,20 @@ exist, never automatic in production builds, and every write is refused. The sam
 
 </details>
 
-## ðŸ“œ Scripts
+## 📜 Scripts
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server (demo mode when no Supabase keys) |
 | `npm run build` / `npm start` | Production build / run it |
-| `npm run lint` Â· `npm run typecheck` | ESLint Â· TypeScript |
+| `npm run lint` · `npm run typecheck` | ESLint · TypeScript |
 | `npm test` | Unit tests (Vitest, 1050+) |
 | `npm run check` | typecheck + lint + tests + build |
 | `node scripts/generate-demo-seed.mjs` | Rebuild the fake demo data and its pictures |
 | `node scripts/generate-category-images.mjs` | Rebuild the drawn placeholder pictures |
 | `python3 scripts/generate-readme-assets.py` | Rebuild the animated SVGs of this README |
 
-## ðŸ—‚ Project structure
+## 🗂 Project structure
 
 ```text
 src/
@@ -225,34 +225,33 @@ docs/                presentation PDF, promo video, screenshots, guides, README 
 public/              logos, icons, drawn category pictures, demo photos, PWA files
 ```
 
-## ðŸ—º Roadmap
+## 🗺 Roadmap
 
-| Phase 1 Â· Foundation | Phase 2 Â· Accountability | Phase 3 Â· Scale |
+| Phase 1 · Foundation | Phase 2 · Accountability | Phase 3 · Scale |
 |---|---|---|
-| âœ… Report, feed, map, detail, tracking | âœ… Officer dashboard and overdue alerts | âœ… Helpers and success stories |
-| âœ… Moderation and admin panel | âœ… Authority rankings and area pages | âœ… Notifications, installable app |
-| âœ… Anonymity and privacy layer | âœ… Urdu RTL, sharing, community verification | â³ City-wide rollout across Karachi |
+| ✅ Report, feed, map, detail, tracking | ✅ Officer dashboard and overdue alerts | ✅ Helpers and success stories |
+| ✅ Moderation and admin panel | ✅ Authority rankings and area pages | ✅ Notifications, installable app |
+| ✅ Anonymity and privacy layer | ✅ Urdu RTL, sharing, community verification | ⏳ City-wide rollout across Karachi |
 
 **Before a real public launch:** test against a real Supabase project, live Turnstile and e-mail checks, personal officer accounts, MFA for admins.
 **Deliberately held back:** political-party rankings (only with enough data and legal advice); the platform stays non-political.
 
-> âš ï¸ Not an emergency service. **Life in danger? Call 15 first.**
+> ⚠️ Not an emergency service. **Life in danger? Call 15 first.**
 
-## ðŸ“š Documentation
+## 📚 Documentation
 
 | | |
 |---|---|
-| ðŸ“‘ [Project presentation (PDF)](docs/Masla-e-Karachi_Presentation.pdf) | 19 slides: problem, solution, privacy, moderation, rankings, tech, roadmap |
-| ðŸŽ¬ [Promo video (MP4)](docs/media/Masla-e-Karachi_Promo_9x16.mp4) | 72 s, vertical 9:16 |
-| ðŸ§© [Features in detail](docs/FEATURES.md) | moderation, officers, helpers, photo checks |
-| ðŸš€ [Deployment](docs/DEPLOYMENT.md) | Vercel, cron, e-mail alerts, IP headers |
-| ðŸ—„ [Database setup](supabase/README.md) | one-file setup and troubleshooting |
-| ðŸ¤ [Contributing](CONTRIBUTING.md) Â· ðŸ” [Security](SECURITY.md) Â· ðŸ“œ [License (MIT)](LICENSE) | |
+| 📑 [Project presentation (PDF)](docs/Masla-e-Karachi_Presentation.pdf) | 19 slides: problem, solution, privacy, moderation, rankings, tech, roadmap |
+| 🎬 [Promo video (MP4)](docs/media/Masla-e-Karachi_Promo_9x16.mp4) | 72 s, vertical 9:16 |
+| 🧩 [Features in detail](docs/FEATURES.md) | moderation, officers, helpers, photo checks |
+| 🚀 [Deployment](docs/DEPLOYMENT.md) | Vercel, cron, e-mail alerts, IP headers |
+| 🗄 [Database setup](supabase/README.md) | one-file setup and troubleshooting |
+| 🤝 [Contributing](CONTRIBUTING.md) · 🔐 [Security](SECURITY.md) · 📜 [License (MIT)](LICENSE) | |
 
-## ðŸ™‹ Roman Urdu
+## 🙋 Roman Urdu
 
 Yeh showcase project hai, sab data fake hai. `npm install` aur `npm run dev` chalao, Supabase ke bina bhi demo mode mein
 48 fake complaints dikhengi. Apna database lagane ke liye `supabase/SETUP_ALL_IN_ONE.sql` chalao aur `.env.example` ko `.env.local` mein copy karo.
 
 <img src="docs/assets/footer.svg" width="100%" alt="Masla batao, hisaab lo.">
-
