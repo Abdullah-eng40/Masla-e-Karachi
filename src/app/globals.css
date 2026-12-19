@@ -259,6 +259,12 @@ body {
   line-height: var(--leading-body);
 }
 
+/* Safety net: nothing inside the page can ever make a phone scroll sideways (a long word, a different system font on
+   another computer). "clip" (not "hidden") keeps the sticky header working and does not make a scroll container. */
+#app-shell {
+  overflow-x: clip;
+}
+
 /* Film grain: a faint noise over the whole page (dark only; night and light set the opacity to 0).
    An inline SVG (img-src already allows data:), no image file, no request. Never catches clicks. */
 body::after {
