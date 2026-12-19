@@ -1,7 +1,8 @@
 # Demo photos
 
-Gas, Road and Garbage demo complaints use real street photos (cropped three ways each).
-Electricity, Water, Gutter and Street-light complaints still use drawn placeholders.
+Gas, Road, Garbage, Electricity, Gutter, Street-light and Water demo complaints use real street photos (cropped three ways each).
+
+The "after" photos of resolved complaints are still drawn placeholders.
 
 To use your own real photo for any complaint, replace the file with the same name (800 x 600, .webp):
 
