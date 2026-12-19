@@ -1,0 +1,251 @@
+/* ---------- Live motion (shared) ----------
+   Calm, repeating "keeps alive" animations for the Home hero map (M02) and the Track idle panel (M03).
+   One cycle is 9 s. Rules:
+   - Every utility is used ONLY with the motion-safe: prefix (reduce motion = finished static picture).
+   - Each one reads its start delay from var(--d) (set inline), so the loop can start after the intro.
+   - The first and last keyframe equal the static look, so nothing jumps when the loop starts or repeats.
+   - Only transform, opacity and stroke properties are animated: no layout shift.
+   - Nothing changes faster than about 1 time per second (well under the 3 per second limit).
+   - The Home hero loops are paused while the intro video is on screen (globals.css, "Home hero intro gate"), so they start after it. */
+
+/* A light dash travels along the road, then rests until the next cycle. */
+@keyframes live-glint {
+  0% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+  }
+  4% {
+    stroke-dashoffset: -0.05;
+    stroke-opacity: 0.85;
+  }
+  34% {
+    stroke-dashoffset: -1.07;
+    stroke-opacity: 0.85;
+  }
+  38%,
+  100% {
+    stroke-dashoffset: -1.12;
+    stroke-opacity: 0;
+  }
+}
+
+/* A pin fades down a little and back up once per cycle. */
+@keyframes live-blink {
+  0%,
+  6% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  24%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* A soft halo grows and fades once per cycle (the base look of the element is invisible). */
+@keyframes live-glow {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  20% {
+    opacity: 0.4;
+    transform: scale(1.25);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* A status badge is bright for its turn and a little dimmer the rest of the cycle. Three badges use delays 3 s apart. */
+@keyframes live-badge {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  38%,
+  92% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* A light band crosses a skeleton line, then rests (it waits outside the line, which hides it). */
+@keyframes live-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  14%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@utility mek-live-glint {
+  animation: live-glint 9s linear var(--d, 0ms) infinite;
+}
+@utility mek-live-blink {
+  animation: live-blink 9s ease-in-out var(--d, 0ms) infinite;
+}
+@utility mek-live-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: live-glow 9s ease-out var(--d, 0ms) infinite;
+}
+@utility mek-live-badge {
+  animation: live-badge 9s ease-in-out var(--d, 0ms) infinite;
+}
+@utility mek-live-sweep {
+  animation: live-sweep 9s ease-in-out var(--d, 0ms) infinite;
+}
+
+/* ---------- Phones: lighter loop (masla 1) ----------
+   On small screens the Home hero keeps the road glint, the pin blink and the badge turns, but drops the two heavier extras
+   (skeleton shimmer and the halo) to save battery and CPU. Their base look is invisible/hidden, so nothing changes visually
+   except that they do not move. The Track page loops (mek-live-track-*) are not touched. */
+@media (max-width: 767px) {
+  .hero-map-fit [class*="mek-live-sweep"],
+  .hero-map-fit [class*="mek-live-glow"] {
+    animation: none;
+  }
+}
+
+/* ---------- Track page idle panel (M03) ----------
+   Same motion language as the hero card: pulse rings, a soft radar sweep and three stages lighting up one after another.
+   One loop is 7.2 s (rings: three 2.4 s waves). Their keyframes are named track-* so the hero tests on live-* stay as they are.
+   The stage dots and lines are overlays that are invisible in the static look, so with reduce motion the panel shows the
+   plain "nothing yet" stages. All three stages and both lines reset together at the end of the loop. */
+@keyframes track-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes track-sweep {
+  0% {
+    opacity: 0.9;
+    transform: rotate(0deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes track-dot-1 {
+  0%,
+  3% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  9%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes track-dot-2 {
+  0%,
+  33% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  39%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes track-dot-3 {
+  0%,
+  63% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  69%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes track-line-1 {
+  0%,
+  9% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  33%,
+  88% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes track-line-2 {
+  0%,
+  39% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  63%,
+  88% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@utility mek-live-track-ring {
+  animation: track-ring 2.4s ease-out var(--d, 0ms) infinite;
+}
+@utility mek-live-track-sweep {
+  animation: track-sweep 7.2s linear var(--d, 0ms) infinite;
+}
+@utility mek-live-track-dot-1 {
+  animation: track-dot-1 7.2s ease-out var(--d, 0ms) infinite;
+}
+@utility mek-live-track-dot-2 {
+  animation: track-dot-2 7.2s ease-out var(--d, 0ms) infinite;
+}
+@utility mek-live-track-dot-3 {
+  animation: track-dot-3 7.2s ease-out var(--d, 0ms) infinite;
+}
+@utility mek-live-track-line-1 {
+  animation: track-line-1 7.2s ease-in-out var(--d, 0ms) infinite;
+}
+@utility mek-live-track-line-2 {
+  animation: track-line-2 7.2s ease-in-out var(--d, 0ms) infinite;
+}

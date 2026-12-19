@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img">
+<defs><style>
+.n{opacity:0;animation:fu .8s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style></defs>
+<rect width="1280" height="300" fill="#0C1010"/><path id="p" d="M150 100 H1130" stroke="#2a3232" stroke-width="3" fill="none"/><path d="M150 100 H1130" stroke="#C3FF01" stroke-width="3" fill="none" stroke-dasharray="980" stroke-dashoffset="980"><animate attributeName="stroke-dashoffset" values="980;0;0;980" keyTimes="0;.7;.95;1" dur="9s" repeatCount="indefinite"/></path><g class="n" style="animation-delay:0.2s">
+  <circle cx="150" cy="100" r="34" fill="#141818" stroke="#C3FF01" stroke-width="3"/>
+  <circle cx="150" cy="100" r="34" fill="none" stroke="#C3FF01" stroke-width="2"><animate attributeName="r" values="34;56" dur="9s" begin="0.0s" repeatCount="indefinite" keyTimes="0;1" calcMode="linear" restart="always"/><animate attributeName="opacity" values="0;.7;0" keyTimes="0;.05;.3" dur="9s" begin="0.0s" repeatCount="indefinite"/></circle>
+  <text x="150" y="110" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="800" fill="#C3FF01">1</text>
+  <text x="150" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="800" fill="#F2F2EE">Report</text>
+  <text x="150" y="200" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">Category, pin, photo.</text>
+  <text x="150" y="222" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">No login, no name.</text>
+</g><g class="n" style="animation-delay:0.45s">
+  <circle cx="395" cy="100" r="34" fill="#141818" stroke="#C3FF01" stroke-width="3"/>
+  <circle cx="395" cy="100" r="34" fill="none" stroke="#C3FF01" stroke-width="2"><animate attributeName="r" values="34;56" dur="9s" begin="1.4s" repeatCount="indefinite" keyTimes="0;1" calcMode="linear" restart="always"/><animate attributeName="opacity" values="0;.7;0" keyTimes="0;.05;.3" dur="9s" begin="1.4s" repeatCount="indefinite"/></circle>
+  <text x="395" y="110" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="800" fill="#C3FF01">2</text>
+  <text x="395" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="800" fill="#F2F2EE">Moderate</text>
+  <text x="395" y="200" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">A human checks it.</text>
+  <text x="395" y="222" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">Photo data wiped.</text>
+</g><g class="n" style="animation-delay:0.7s">
+  <circle cx="640" cy="100" r="34" fill="#141818" stroke="#C3FF01" stroke-width="3"/>
+  <circle cx="640" cy="100" r="34" fill="none" stroke="#C3FF01" stroke-width="2"><animate attributeName="r" values="34;56" dur="9s" begin="2.8s" repeatCount="indefinite" keyTimes="0;1" calcMode="linear" restart="always"/><animate attributeName="opacity" values="0;.7;0" keyTimes="0;.05;.3" dur="9s" begin="2.8s" repeatCount="indefinite"/></circle>
+  <text x="640" y="110" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="800" fill="#C3FF01">3</text>
+  <text x="640" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="800" fill="#F2F2EE">Authority</text>
+  <text x="640" y="200" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">Routed by category</text>
+  <text x="640" y="222" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">and town. 7 days.</text>
+</g><g class="n" style="animation-delay:0.95s">
+  <circle cx="885" cy="100" r="34" fill="#141818" stroke="#C3FF01" stroke-width="3"/>
+  <circle cx="885" cy="100" r="34" fill="none" stroke="#C3FF01" stroke-width="2"><animate attributeName="r" values="34;56" dur="9s" begin="4.199999999999999s" repeatCount="indefinite" keyTimes="0;1" calcMode="linear" restart="always"/><animate attributeName="opacity" values="0;.7;0" keyTimes="0;.05;.3" dur="9s" begin="4.199999999999999s" repeatCount="indefinite"/></circle>
+  <text x="885" y="110" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="800" fill="#C3FF01">4</text>
+  <text x="885" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="800" fill="#F2F2EE">Verify</text>
+  <text x="885" y="200" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">Neighbours vote:</text>
+  <text x="885" y="222" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">really fixed?</text>
+</g><g class="n" style="animation-delay:1.2s">
+  <circle cx="1130" cy="100" r="34" fill="#C3FF01" stroke="#C3FF01" stroke-width="3"/>
+  <circle cx="1130" cy="100" r="34" fill="none" stroke="#C3FF01" stroke-width="2"><animate attributeName="r" values="34;56" dur="9s" begin="5.6s" repeatCount="indefinite" keyTimes="0;1" calcMode="linear" restart="always"/><animate attributeName="opacity" values="0;.7;0" keyTimes="0;.05;.3" dur="9s" begin="5.6s" repeatCount="indefinite"/></circle>
+  <text x="1130" y="110" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="800" fill="#0C1010">5</text>
+  <text x="1130" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="800" fill="#F2F2EE">Resolved</text>
+  <text x="1130" y="200" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">Before / after.</text>
+  <text x="1130" y="222" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8D8D87">Ranking updates.</text>
+</g><circle r="9" fill="#C3FF01"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#p"/></animateMotion></circle><g class="n" style="animation-delay:1.6s"><rect x="560" y="246" width="160" height="30" rx="15" fill="none" stroke="#ff5a5a"/><text x="640" y="266" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="2" fill="#ff5a5a">7 DAYS → OVERDUE</text></g>
+</svg>

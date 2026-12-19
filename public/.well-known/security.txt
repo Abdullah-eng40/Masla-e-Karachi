@@ -1,0 +1,9 @@
+# Security contact for Masla-e-Karachi (RFC 9116).
+# Found a security problem? Please tell us privately before you share it with anyone else.
+#
+# DEVELOPER: replace the Contact line with a real, monitored mailbox before launch.
+# Also fill the Canonical line with the final domain, then renew Expires at least once a year.
+Contact: mailto:REPLACE-WITH-YOUR-SECURITY-EMAIL
+Expires: 2027-06-30T23:59:59.000Z
+Preferred-Languages: en, ur
+# Canonical: https://REPLACE-WITH-YOUR-DOMAIN/.well-known/security.txt
