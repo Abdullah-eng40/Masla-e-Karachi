@@ -18,9 +18,6 @@
 
 <img src="docs/assets/divider.svg" width="100%" alt="">
 
-> **Showcase project.** Published so you can read the code and learn from it. All sample data is **fake**.
-> It is not a live service and no real complaints are in this repository.
-
 ## 🎬 Watch it in 72 seconds
 
 <table>
@@ -49,8 +46,8 @@
 ## ⚡ Try it in 60 seconds, no database
 
 ```bash
-git clone https://github.com/BuildsByAliyan/masla-e-karachi.git
-cd masla-e-karachi
+git clone https://github.com/Abdullah-eng40/Masla-e-karachi.git
+cd Masla-e-karachi
 npm install
 npm run dev          # open http://localhost:3000
 ```
@@ -233,11 +230,6 @@ public/              logos, icons, drawn category pictures, demo photos, PWA fil
 | ✅ Moderation and admin panel | ✅ Authority rankings and area pages | ✅ Notifications, installable app |
 | ✅ Anonymity and privacy layer | ✅ Urdu RTL, sharing, community verification | ⏳ City-wide rollout across Karachi |
 
-**Before a real public launch:** test against a real Supabase project, live Turnstile and e-mail checks, personal officer accounts, MFA for admins.
-**Deliberately held back:** political-party rankings (only with enough data and legal advice); the platform stays non-political.
-
-> ⚠️ Not an emergency service. **Life in danger? Call 15 first.**
-
 ## 📚 Documentation
 
 | | |
@@ -247,11 +239,6 @@ public/              logos, icons, drawn category pictures, demo photos, PWA fil
 | 🧩 [Features in detail](docs/FEATURES.md) | moderation, officers, helpers, photo checks |
 | 🚀 [Deployment](docs/DEPLOYMENT.md) | Vercel, cron, e-mail alerts, IP headers |
 | 🗄 [Database setup](supabase/README.md) | one-file setup and troubleshooting |
-| 🤝 [Contributing](CONTRIBUTING.md) · 🔐 [Security](SECURITY.md) · 📜 [License (MIT)](LICENSE) | |
-
-## 🙋 Roman Urdu
-
-Yeh showcase project hai, sab data fake hai. `npm install` aur `npm run dev` chalao, Supabase ke bina bhi demo mode mein
-48 fake complaints dikhengi. Apna database lagane ke liye `supabase/SETUP_ALL_IN_ONE.sql` chalao aur `.env.example` ko `.env.local` mein copy karo.
+| 🔐 [Security](SECURITY.md) · 📜 [License (MIT)](LICENSE) | |
 
 <img src="docs/assets/footer.svg" width="100%" alt="Masla batao, hisaab lo.">

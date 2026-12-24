@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { isDemoMode } from "@/lib/demo/demo-mode";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
@@ -146,13 +147,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       suppressHydrationWarning
       className={`${bricolage.variable} ${geistSans.variable} ${geistMono.variable} ${notoNastaliq.variable} h-full antialiased`}
     >
-      <head>
-        {/* Plain script tags in <head> of this SERVER layout: they run before first paint and React never re-renders
-            them on the client (a Script component inside the body made React 19 log "Encountered a script tag"). */}
-        <script id="theme-inline" dangerouslySetInnerHTML={{ __html: THEME_INLINE_SCRIPT }} />
-        <script id="intro-inline" dangerouslySetInnerHTML={{ __html: INTRO_INLINE_SCRIPT }} />
-      </head>
       <body className="flex min-h-full flex-col bg-bg text-ink">
+        <Script id="theme-inline" strategy="beforeInteractive">
+          {THEME_INLINE_SCRIPT}
+        </Script>
+        <Script id="intro-inline" strategy="beforeInteractive">
+          {INTRO_INLINE_SCRIPT}
+        </Script>
         {/* Structured data, once per page. Both builders return null (nothing rendered) while NEXT_PUBLIC_SITE_URL is missing. */}
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd(locale)} />

@@ -8,7 +8,6 @@ import { getLocaleFromPathname } from "./locale";
 import InstallApp from "./InstallApp";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
-import PartnerLogo from "./PartnerLogo";
 import ThemeToggle from "./ThemeToggle";
 
 // Every text comes from the messages files (footer.<key>); only the paths and numbers are fixed here.
@@ -58,7 +57,6 @@ export default function Footer() {
   const locale = getLocaleFromPathname(pathname);
   const messages = getMessages(locale);
   const f = messages.footer;
-  const partner = messages.partner;
   const base = `/${locale}`;
   const year = new Date().getFullYear();
 
@@ -93,15 +91,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[1.2fr_1fr_1fr]">
           <FooterColumn className="col-span-2 lg:col-span-1 lg:row-span-1" heading={f.platform} base={base} links={PLATFORM_LINKS} text={f} twoColumns />
           <FooterColumn heading={f.agencies} base={base} links={AGENCIES_LINKS} text={f} />
           <FooterColumn heading={f.legalEmergency} base={base} links={LEGAL_LINKS} text={f} />
-          <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
-            <p className="eyebrow">{partner.label}</p>
-            <PartnerLogo size="md" alt={partner.alt} />
-            <p className="text-xs leading-relaxed text-ink-3">{f.independent}</p>
-          </div>
         </div>
 
         <div className="flex flex-col gap-4 border-t border-[var(--hairline)] py-6 lg:flex-row lg:items-center lg:justify-between">
