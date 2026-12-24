@@ -8,7 +8,6 @@ import { ComplaintCard } from "@/components/complaint";
 import { STATUS_META, getCategoryLabel } from "@/components/complaint/types";
 import HeroMap from "@/components/home/HeroMap";
 import LiveTicker from "@/components/home/LiveTicker";
-import PartnerLogo from "@/components/layout/PartnerLogo";
 import { CountUp, Reveal } from "@/components/motion";
 import { Badge, Icon, SafeImage, cn } from "@/components/ui";
 import { getMessages } from "@/messages";
@@ -190,7 +189,6 @@ export default async function HomePage({ params }: HomePageProps) {
   const loc = toAppLocale(locale);
   const m = getMessages(locale);
   const h = m.home;
-  const partner = m.partner;
   const base = `/${locale}`;
 
   const [stats, latestPage, areas, rankingResult] = await loadHomeData();
@@ -569,8 +567,8 @@ export default async function HomePage({ params }: HomePageProps) {
         </Reveal>
       </section>
 
-      {/* ------------------------------------------------------- Partner strip */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8" aria-label={partner.name}>
+      {/* ------------------------------------------------------- Mobile app strip */}
+      <section className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8" aria-label={m.footer.mobileApp}>
         <Reveal>
           <div className="flex flex-col items-center justify-center gap-6 border-t border-[var(--hairline)] pt-8 sm:flex-row sm:gap-8">
             <Link
@@ -591,12 +589,6 @@ export default async function HomePage({ params }: HomePageProps) {
                 className="ms-auto text-ink motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:rtl:group-hover:-translate-x-1"
               />
             </Link>
-            <div className="h-px w-full max-w-sm bg-[var(--hairline)] sm:hidden" aria-hidden="true" />
-            <div className="hidden h-10 w-px bg-[var(--hairline)] sm:block" aria-hidden="true" />
-            <div className="flex items-center justify-center gap-3">
-              <span className="text-xs text-ink-3 sm:text-sm">{partner.label}</span>
-              <PartnerLogo size="md" alt={partner.alt} />
-            </div>
           </div>
         </Reveal>
       </section>
